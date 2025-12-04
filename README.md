@@ -1,7 +1,7 @@
 # Project Overview
 
-> *(Optional Banner / GIF Placeholder)*  
-> You can place your project banner or GIF here.
+![Project Banner](./public/banner-github-readme.webp)
+
 
 This project is a data collection and analysis platform that periodically retrieves global population data and provides users with both raw demographic metrics and an AI-generated analytical summary.  
 A background worker automatically collects and processes data every **6 hours**, ensuring that the information displayed remains up to date.
