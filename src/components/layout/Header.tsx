@@ -4,7 +4,7 @@ import { Logo } from "@/components/ui/Logo";
 
 export function Header() {
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-16 pt-6 pb-6 bg-transparent pointer-events-none">
+        <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-16 pt-6 pb-6 bg-transparent pointer-events-none transition-all duration-300">
             {/* Logo Component */}
             <Logo variant="icon" className="pointer-events-auto" />
 

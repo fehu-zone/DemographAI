@@ -16,4 +16,6 @@ export interface AnalysisLogicResult {
     handleBack: () => void;
     isDrawerOpen: boolean;
     setIsDrawerOpen: (isOpen: boolean) => void;
+    isFullscreen: boolean;
+    toggleFullscreen: () => void;
 }

@@ -18,6 +18,10 @@ export const useAnalysisLogic = (): AnalysisLogicResult => {
     // Drawer State
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
+    // Fullscreen State
+    const [isFullscreen, setIsFullscreen] = useState(false);
+    const toggleFullscreen = () => setIsFullscreen(prev => !prev);
+
     // Find country data
     const country = countries.find(c => c.iso2 === (iso2 as string)?.toUpperCase());
 
@@ -95,6 +99,8 @@ export const useAnalysisLogic = (): AnalysisLogicResult => {
         country,
         handleBack,
         isDrawerOpen,
-        setIsDrawerOpen
+        setIsDrawerOpen,
+        isFullscreen,
+        toggleFullscreen
     };
 };

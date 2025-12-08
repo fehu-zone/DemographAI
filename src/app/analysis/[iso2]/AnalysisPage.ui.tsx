@@ -3,35 +3,60 @@ import { cn } from "@/lib/utils";
 import { AnalysisLogicResult } from "./AnalysisPage.types";
 import meta from "@/data/meta.json";
 import { CountrySelector } from "@/components/ui/CountrySelector";
-import { X } from "lucide-react";
+import { X, Maximize2, Minimize2 } from "lucide-react";
 
 interface AnalysisPageUIProps extends AnalysisLogicResult { }
 
 // Centralized Styles
 const STYLES = {
-    container: "relative z-20 container mx-auto px-4 pt-32 min-h-screen flex flex-col items-center pb-32",
-    tabGroup: "relative z-30 flex gap-4 mb-16 p-1 bg-white/5 rounded-full border border-white/5 pointer-events-auto",
+    // Main Layout: Fixed Screen
+    container: "relative z-20 w-full h-screen flex flex-col overflow-hidden",
+
+    // Spacers for Fixed Header/Footer
+    headerSpacer: "shrink-0 h-28", // Clear fixed header
+    footerSpacer: "shrink-0 h-20", // Clear fixed footer
+
+    // Middle Area: Centered, holds the card
+    middleSection: "flex-1 flex flex-col items-center justify-center px-4 pb-4 overflow-hidden min-h-0 transition-all duration-500",
+
+    // The CARD
+    card: {
+        wrapper: "w-full flex flex-col bg-[#0A0C10]/60 border border-white/5 backdrop-blur-xl rounded-3xl overflow-hidden relative transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] shadow-2xl",
+        // Normal: Max width 6xl, Fixed Height
+        normal: "max-w-6xl h-[65vh]",
+        // Fullscreen: Wider, Fills flex height
+        fullscreen: "max-w-[95vw] h-full"
+    },
+
+    // Card Header (Tabs Area)
+    cardHeader: "shrink-0 w-full flex items-center justify-center border-b border-white/5 bg-white/0 transition-all duration-500 ease-in-out relative",
+
+    // Tabs
+    tabGroup: "flex gap-2 p-1 bg-transparent rounded-full pointer-events-auto",
     tab: {
-        base: "w-48 py-3 rounded-full text-sm font-bold tracking-wider uppercase transition-all duration-300 border cursor-pointer",
+        base: "w-40 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-300 border cursor-pointer", // Slightly smaller for inside card
         active: "bg-brand-cyan/10 text-brand-cyan border-brand-cyan/30 shadow-[0_0_15px_rgba(0,238,255,0.1)]",
         inactive: "bg-transparent text-gray-500 border-transparent hover:text-gray-300 hover:bg-white/5",
         ghost: "bg-transparent text-gray-500 border-transparent hover:text-white hover:bg-white/10 hover:border-white/10"
     },
-    content: {
-        wrapper: "w-full max-w-5xl",
-        card: "w-full bg-[#0A0C10]/60 border border-white/5 backdrop-blur-xl overflow-hidden relative transition-colors duration-500",
-        init: "h-16 rounded-full flex items-center px-8",
-        streaming: "min-h-[600px] rounded-3xl p-12 items-start",
-        paragraph: "text-gray-300 text-lg md:text-xl font-light leading-relaxed tracking-wide text-justify opacity-90"
-    },
+
+    // Internal Scrollable Area
+    scrollContent: "flex-1 overflow-y-auto custom-scrollbar p-8 md:p-12 space-y-8 mr-1",
+
+    // Text container to keep readability
+    textContainer: "max-w-5xl mx-auto w-full",
+
     streamingWord: {
         base: "inline-block mr-1.5",
         highlight: "text-brand-cyan font-semibold drop-shadow-[0_0_10px_rgba(0,189,242,0.3)]"
     },
-    footer: {
-        container: "flex items-center gap-4 mt-8 opacity-40",
-        line: "h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/20 to-transparent",
-        text: "text-xs font-mono text-gray-500 uppercase tracking-widest"
+
+    paragraph: "text-gray-300 text-lg md:text-xl font-light leading-relaxed tracking-wide text-justify opacity-90",
+
+    // Embed Label Style (Inside Content)
+    modelLabel: {
+        container: "mt-12 pt-6 border-t border-white/10 flex justify-center",
+        text: "text-xs font-mono text-brand-cyan/60 uppercase tracking-[0.2em] selection:bg-brand-cyan/30 selection:text-white"
     }
 };
 
@@ -45,7 +70,9 @@ export const AnalysisPageUI = ({
     country,
     handleBack,
     isDrawerOpen,
-    setIsDrawerOpen
+    setIsDrawerOpen,
+    isFullscreen,
+    toggleFullscreen
 }: AnalysisPageUIProps) => {
 
     // Helper to render words
@@ -59,7 +86,7 @@ export const AnalysisPageUI = ({
                 return (
                     <motion.span
                         key={tokenObj.id}
-                        initial={{ opacity: 0, y: 5, filter: "blur(4px)" }} // Premium Slide Up
+                        initial={{ opacity: 0, y: 5, filter: "blur(4px)" }}
                         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                         transition={{
                             duration: 0.3,
@@ -83,73 +110,108 @@ export const AnalysisPageUI = ({
     return (
         <div className={STYLES.container}>
 
-            {/* Tabs */}
-            <div className={STYLES.tabGroup}>
-                <button
-                    onClick={() => setActiveTab('analysis')}
+            {/* HEADER SPACER */}
+            <div className={STYLES.headerSpacer} />
+
+            {/* MIDDLE SECTION */}
+            <div className={STYLES.middleSection}>
+                <div
                     className={cn(
-                        STYLES.tab.base,
-                        activeTab === 'analysis' ? STYLES.tab.active : STYLES.tab.inactive
+                        STYLES.card.wrapper,
+                        isFullscreen ? STYLES.card.fullscreen : STYLES.card.normal
                     )}
                 >
-                    {meta.analysis.tabs.analysis}
-                </button>
-                <button
-                    onClick={() => setActiveTab('demographics')}
-                    className={cn(
-                        STYLES.tab.base,
-                        activeTab === 'demographics' ? STYLES.tab.active : STYLES.tab.inactive
-                    )}
-                >
-                    {meta.analysis.tabs.demographics}
-                </button>
-                <button
-                    onClick={handleBack}
-                    className={cn(STYLES.tab.base, STYLES.tab.ghost)}
-                >
-                    {meta.analysis.tabs.changeCountry}
-                </button>
+                    {/* CARD HEADER: TABS + FULLSCREEN BUTTON */}
+                    <div
+                        className={STYLES.cardHeader}
+                        style={{
+                            height: isFullscreen ? 0 : '72px',
+                            opacity: isFullscreen ? 0 : 1,
+                            overflow: 'hidden',
+                            borderBottomWidth: isFullscreen ? 0 : '1px'
+                        }}
+                    >
+                        <div className={STYLES.tabGroup}>
+                            <button
+                                onClick={() => setActiveTab('analysis')}
+                                className={cn(
+                                    STYLES.tab.base,
+                                    activeTab === 'analysis' ? STYLES.tab.active : STYLES.tab.inactive
+                                )}
+                            >
+                                {meta.analysis.tabs.analysis}
+                            </button>
+                            <button
+                                onClick={() => setActiveTab('demographics')}
+                                className={cn(
+                                    STYLES.tab.base,
+                                    activeTab === 'demographics' ? STYLES.tab.active : STYLES.tab.inactive
+                                )}
+                            >
+                                {meta.analysis.tabs.demographics}
+                            </button>
+                            <button
+                                onClick={handleBack}
+                                className={cn(STYLES.tab.base, STYLES.tab.ghost)}
+                            >
+                                {meta.analysis.tabs.changeCountry}
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* FULLSCREEN TOGGLE: Absolute Positioning (Always Visible or dependent on mode) */}
+                    {/* Since Tabs hide in fullscreen, we might want the button to stay visible so they can EXIT.
+                        If button is in header, it hides. So button must be OUTSIDE header or absolute in card wrapper.
+                    */}
+                    <div className={cn(
+                        "absolute z-[60] pointer-events-auto transition-all duration-500",
+                        isFullscreen ? "top-6 right-6" : "top-[18px] right-6" // Slightly adjusted based on header height 72px vs 0
+                    )}>
+                        <button
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                toggleFullscreen();
+                            }}
+                            className="p-2 text-gray-500 hover:text-white bg-black/20 hover:bg-black/40 backdrop-blur-sm border border-white/5 rounded-full transition-all"
+                            title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
+                        >
+                            {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
+                        </button>
+                    </div>
+
+                    {/* SCROLLABLE CONTENT */}
+                    <div className={STYLES.scrollContent}>
+                        {status === 'init' ? (
+                            <div className="flex items-center gap-3 h-full justify-center">
+                                <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse" />
+                                <span className="text-gray-400 text-sm font-medium tracking-[0.2em] uppercase animate-pulse">
+                                    {meta.common.loading}
+                                </span>
+                            </div>
+                        ) : (
+                            <div className={STYLES.textContainer}>
+                                {paragraphs.map((_, pIndex) => (
+                                    <p key={pIndex} className={STYLES.paragraph}>
+                                        {renderParagraphIndices(pIndex)}
+                                    </p>
+                                ))}
+
+                                {/* Model Label */}
+                                <div className={STYLES.modelLabel.container}>
+                                    <span className={STYLES.modelLabel.text}>
+                                        {meta.common.footer}
+                                    </span>
+                                </div>
+
+                                <div className="h-4" />
+                            </div>
+                        )}
+                    </div>
+                </div>
             </div>
 
-            {/* Content Container */}
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className={STYLES.content.wrapper}
-            >
-                <motion.div
-                    layout
-                    className={cn(
-                        STYLES.content.card,
-                        status === 'init' ? STYLES.content.init : STYLES.content.streaming
-                    )}
-                >
-                    {status === 'init' ? (
-                        <div className="flex items-center gap-3">
-                            <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse" />
-                            <span className="text-gray-400 text-sm font-medium tracking-[0.2em] uppercase animate-pulse">
-                                {meta.common.loading}
-                            </span>
-                        </div>
-                    ) : (
-                        <div className="space-y-8">
-                            {paragraphs.map((_, pIndex) => (
-                                <p key={pIndex} className={STYLES.content.paragraph}>
-                                    {renderParagraphIndices(pIndex)}
-                                </p>
-                            ))}
-                        </div>
-                    )}
-                </motion.div>
-
-                {/* Footer Line */}
-                <div className={STYLES.footer.container}>
-                    <div className={STYLES.footer.line} />
-                    <span className={STYLES.footer.text}>{meta.common.footer}</span>
-                    <div className={STYLES.footer.line} />
-                </div>
-            </motion.div>
+            {/* FOOTER SPACER */}
+            <div className={STYLES.footerSpacer} />
 
             {/* Change Country Drawer Overlay */}
             <AnimatePresence>
@@ -159,7 +221,7 @@ export const AnalysisPageUI = ({
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={() => setIsDrawerOpen(false)}
-                        className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+                        className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
                     >
                         <motion.div
                             initial={{ scale: 0.95, opacity: 0, y: 20 }}
