@@ -1,0 +1,25 @@
+import Link from "next/link";
+import { Globe } from "lucide-react";
+import { Logo } from "@/components/ui/Logo";
+
+export function Header() {
+    return (
+        <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-16 pt-6 pb-6 bg-transparent">
+            {/* Logo Component */}
+            <Logo variant="icon" />
+
+            <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-200">
+                <Link href="/" className="hover:text-white transition-colors">HOME</Link>
+                <Link href="/open-source" className="hover:text-white transition-colors">OPEN SOURCE</Link>
+                <Link href="/faq" className="hover:text-white transition-colors">FAQ</Link>
+                <Link href="/source-statement" className="hover:text-white transition-colors">SOURCE STATEMENT</Link>
+                <Link href="/contact" className="hover:text-white transition-colors">CONTACT</Link>
+            </nav>
+
+            <div className="flex items-center gap-2 text-sm font-medium text-white cursor-pointer hover:opacity-80 transition-opacity">
+                <Globe className="w-5 h-5" />
+                <span>ENGLISH</span>
+            </div>
+        </header>
+    );
+}

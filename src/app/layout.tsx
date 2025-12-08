@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/providers";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 
 // 1. Font ayarları (Aynen koruduk)
 const poppins = Poppins({
@@ -18,6 +20,9 @@ export const metadata: Metadata = {
   },
   description: "AI-Powered Real-Time Population Analysis & Insights.", // Global açıklama
   keywords: ["population", "ai", "analysis", "nüfus", "analiz", "worldometer"], // Hem TR hem ENG kelimeler
+  icons: {
+    icon: "/assets/logo and favicon/favicon.ico",
+  },
 };
 
 export default function RootLayout({
@@ -28,9 +33,13 @@ export default function RootLayout({
   return (
     // 3. Şimdilik 'en' olarak sabitliyoruz. İlerde buraya {lang} değişkeni gelecek.
     <html lang="en" suppressHydrationWarning>
-      <body className={`${poppins.className} antialiased`}>
+      <body className={`${poppins.className} antialiased bg-brand-dark text-white selection:bg-brand-cyan/30`}>
         <Providers>
-          {children}
+          <Header />
+          <main className="min-h-screen">
+            {children}
+          </main>
+          <Footer />
         </Providers>
       </body>
     </html>
