@@ -1,0 +1,13 @@
+{
+    "common": {
+        "footer": "Demograph AI Model 1.0",
+        "loading": "Analysis Started..."
+    },
+    "analysis": {
+        "tabs": {
+            "analysis": "Analysis",
+            "demographics": "Demographics",
+            "changeCountry": "Change Country"
+        }
+    }
+}
