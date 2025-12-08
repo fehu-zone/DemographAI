@@ -4,6 +4,7 @@ import "./globals.css";
 import Providers from "@/components/providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { BackgroundCanvas } from "@/components/layout/BackgroundCanvas";
 
 // 1. Font ayarları (Aynen koruduk)
 const poppins = Poppins({
@@ -35,8 +36,9 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${poppins.className} antialiased bg-brand-dark text-white selection:bg-brand-cyan/30`}>
         <Providers>
+          <BackgroundCanvas />
           <Header />
-          <main className="min-h-screen">
+          <main className="min-h-screen relative z-10">
             {children}
           </main>
           <Footer />

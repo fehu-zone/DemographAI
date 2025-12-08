@@ -23,7 +23,7 @@ export function BackgroundCanvas() {
                     className={cn(
                         "absolute bottom-[-10%] right-[-5%] w-[500px] h-[500px] bg-brand-cyan/20 rounded-full blur-[120px] transition-all duration-1000 ease-[cubic-bezier(0.25,0.4,0.25,1)]",
                         viewMode === 'home' && isSearchFocused && "bottom-1/2 right-1/2 translate-x-1/2 translate-y-1/2 w-[800px] h-[800px] opacity-40 animate-fog-flow",
-                        viewMode === 'analysis' && "opacity-10 bottom-[-20%] right-[-20%]"
+                        viewMode === 'analysis' && "opacity-40 bottom-[-10%] right-[-5%]"
                     )}
                 />
 
@@ -37,7 +37,7 @@ export function BackgroundCanvas() {
                     className={cn(
                         "absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-brand-blue/20 rounded-full blur-[100px] transition-all duration-1000 ease-[cubic-bezier(0.25,0.4,0.25,1)]",
                         viewMode === 'home' && isSearchFocused && "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] opacity-30 animate-fog-flow",
-                        viewMode === 'analysis' && "opacity-5 top-[-20%] left-[-20%]"
+                        viewMode === 'analysis' && "opacity-30 top-[-5%] left-[-5%]"
                     )}
                 />
             </div>

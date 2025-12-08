@@ -1,25 +1,23 @@
 "use client";
 
+import { useEffect } from "react";
 import { Github, Linkedin, Globe } from "lucide-react";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { CountrySelector } from "@/components/ui/CountrySelector";
-import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { useUIStore } from "@/stores/useUIStore";
 
 export function Hero() {
-    const [isSearchFocused, setIsSearchFocused] = useState(false);
+    const { isSearchFocused, setSearchFocused, setViewMode } = useUIStore();
+
+    // Reset view mode to home when mounting Hero
+    useEffect(() => {
+        setViewMode('home');
+    }, [setViewMode]);
 
     return (
         <section className="relative flex flex-col items-center justify-center min-h-screen w-full overflow-hidden transition-colors duration-700">
-            {/* Background Glow Effects */}
-            <div className={cn(
-                "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-blue/10 rounded-full blur-[120px] pointer-events-none transition-all duration-1000 ease-in-out",
-                isSearchFocused && "animate-fog-flow opacity-60 scale-125 translate-x-12 duration-2000"
-            )}></div>
-            <div className={cn(
-                "absolute top-1/2 left-[-10%] -translate-y-1/2 w-[900px] h-[900px] bg-brand-cyan/20 rounded-full blur-[128px] pointer-events-none transition-all duration-1000 ease-in-out",
-                isSearchFocused && "animate-fog-flow opacity-70 translate-x-[20%] scale-110 animation-delay-2000 duration-2000"
-            )}></div>
+            {/* Note: Background moved to BackgroundCanvas in layout.tsx */}
 
             <div className="relative z-10 flex flex-col items-center text-center gap-6 max-w-4xl px-4 w-full">
                 {/* Text Content Wrapper */}
@@ -43,7 +41,7 @@ export function Hero() {
                     "mt-12 w-full max-w-xl transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)]",
                     isSearchFocused && "-translate-y-[35vh] max-w-4xl z-50"
                 )}>
-                    <CountrySelector onOpenChange={setIsSearchFocused} />
+                    <CountrySelector onOpenChange={setSearchFocused} />
                 </div>
             </div>
 
