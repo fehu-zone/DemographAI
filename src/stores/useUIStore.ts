@@ -5,6 +5,8 @@ interface UIState {
     viewMode: 'home' | 'analysis';
     setSearchFocused: (focused: boolean) => void;
     setViewMode: (mode: 'home' | 'analysis') => void;
+    isAnalysisStreaming?: boolean;
+    setAnalysisStreaming?: (isStreaming: boolean) => void;
 }
 
 export const useUIStore = create<UIState>((set) => ({
@@ -12,4 +14,5 @@ export const useUIStore = create<UIState>((set) => ({
     viewMode: 'home',
     setSearchFocused: (focused) => set({ isSearchFocused: focused }),
     setViewMode: (mode) => set({ viewMode: mode }),
+    setAnalysisStreaming: (isStreaming) => set({ isAnalysisStreaming: isStreaming })
 }));

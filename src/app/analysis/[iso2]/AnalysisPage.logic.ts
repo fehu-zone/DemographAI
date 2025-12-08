@@ -67,6 +67,17 @@ export const useAnalysisLogic = (): AnalysisLogicResult => {
         }
     }, [status]);
 
+    // Manage View Mode and Streaming State
+    useEffect(() => {
+        const isStreaming = status === 'streaming';
+        useUIStore.getState().setAnalysisStreaming?.(isStreaming);
+
+        // Reset when done
+        if (status === 'done' || status === 'init') {
+            useUIStore.getState().setAnalysisStreaming?.(false);
+        }
+    }, [status]);
+
     useEffect(() => {
         if (status === 'streaming') {
             // Accelerated speed: 30ms per word
@@ -88,6 +99,19 @@ export const useAnalysisLogic = (): AnalysisLogicResult => {
 
     // Now opens the drawer instead of redirecting
     const handleBack = () => setIsDrawerOpen(true);
+
+    // ESC Key Handler
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                if (isFullscreen) toggleFullscreen();
+                if (isDrawerOpen) setIsDrawerOpen(false);
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [isFullscreen, isDrawerOpen, toggleFullscreen]);
 
     return {
         activeTab,

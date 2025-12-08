@@ -34,24 +34,26 @@ const STYLES = {
     // Tabs
     tabGroup: "flex gap-2 p-1 bg-transparent rounded-full pointer-events-auto",
     tab: {
-        base: "w-40 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-300 border cursor-pointer", // Slightly smaller for inside card
+        base: "w-40 py-2.5 rounded-full text-sm font-bold tracking-wider uppercase transition-all duration-300 border cursor-pointer",
         active: "bg-brand-cyan/10 text-brand-cyan border-brand-cyan/30 shadow-[0_0_15px_rgba(0,238,255,0.1)]",
-        inactive: "bg-transparent text-gray-500 border-transparent hover:text-gray-300 hover:bg-white/5",
-        ghost: "bg-transparent text-gray-500 border-transparent hover:text-white hover:bg-white/10 hover:border-white/10"
+        inactive: "bg-transparent text-gray-400 border-transparent hover:text-gray-300 hover:bg-white/5",
+        ghost: "bg-transparent text-gray-400 border-transparent hover:text-white hover:bg-white/10 hover:border-white/10"
     },
 
     // Internal Scrollable Area
-    scrollContent: "flex-1 overflow-y-auto custom-scrollbar p-8 md:p-12 space-y-8 mr-1",
+    // Removed default space-y so we can control paragraph spacing explicitly
+    scrollContent: "flex-1 overflow-y-auto custom-scrollbar p-8 md:p-12 mr-1",
 
-    // Text container to keep readability
-    textContainer: "max-w-5xl mx-auto w-full",
+    // Text container base style (Width is handled dynamically in render)
+    textContainer: "mx-auto w-full transition-all duration-500",
 
     streamingWord: {
         base: "inline-block mr-1.5",
         highlight: "text-brand-cyan font-semibold drop-shadow-[0_0_10px_rgba(0,189,242,0.3)]"
     },
 
-    paragraph: "text-gray-300 text-lg md:text-xl font-light leading-relaxed tracking-wide text-justify opacity-90",
+    // Paragraph Style: Added margin-bottom for clear separation
+    paragraph: "text-gray-300 font-light leading-loose tracking-wide text-justify opacity-90 mb-8 last:mb-0",
 
     // Embed Label Style (Inside Content)
     modelLabel: {
@@ -86,12 +88,9 @@ export const AnalysisPageUI = ({
                 return (
                     <motion.span
                         key={tokenObj.id}
-                        initial={{ opacity: 0, y: 5, filter: "blur(4px)" }}
-                        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                        transition={{
-                            duration: 0.3,
-                            ease: [0.25, 0.4, 0.25, 1]
-                        }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0 }} // Instant appear for typewriter feel
                         className={cn(
                             STYLES.streamingWord.base,
                             tokenObj.highlight && STYLES.streamingWord.highlight
@@ -159,13 +158,10 @@ export const AnalysisPageUI = ({
                         </div>
                     </div>
 
-                    {/* FULLSCREEN TOGGLE: Absolute Positioning (Always Visible or dependent on mode) */}
-                    {/* Since Tabs hide in fullscreen, we might want the button to stay visible so they can EXIT.
-                        If button is in header, it hides. So button must be OUTSIDE header or absolute in card wrapper.
-                    */}
+                    {/* FULLSCREEN TOGGLE: Absolute Positioning */}
                     <div className={cn(
                         "absolute z-[60] pointer-events-auto transition-all duration-500",
-                        isFullscreen ? "top-6 right-6" : "top-[18px] right-6" // Slightly adjusted based on header height 72px vs 0
+                        isFullscreen ? "top-6 right-6" : "top-[18px] right-6"
                     )}>
                         <button
                             onClick={(e) => {
@@ -189,9 +185,21 @@ export const AnalysisPageUI = ({
                                 </span>
                             </div>
                         ) : (
-                            <div className={STYLES.textContainer}>
+                            // DYNAMIC TEXT CONTAINER FOR LAYOUT CONTROL
+                            <div className={cn(
+                                STYLES.textContainer,
+                                // Normal: max-w-5xl | Fullscreen: Wider (max-w-[1400px]) but constrained for readability
+                                isFullscreen ? "max-w-[1400px] px-4 md:px-0" : "max-w-5xl"
+                            )}>
                                 {paragraphs.map((_, pIndex) => (
-                                    <p key={pIndex} className={STYLES.paragraph}>
+                                    <p
+                                        key={pIndex}
+                                        // DYNAMIC PARAGRAPH TEXT SIZE
+                                        className={cn(
+                                            STYLES.paragraph,
+                                            isFullscreen ? "text-xl md:text-2xl leading-relaxed" : "text-lg md:text-xl"
+                                        )}
+                                    >
                                         {renderParagraphIndices(pIndex)}
                                     </p>
                                 ))}

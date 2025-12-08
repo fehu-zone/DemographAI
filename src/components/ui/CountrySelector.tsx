@@ -30,16 +30,25 @@ export function CountrySelector({ onOpenChange, defaultOpen = false, className, 
     };
 
     useEffect(() => {
-        function handleClickOutside(event: MouseEvent) {
+        function handleGlobalClick(event: MouseEvent) {
             if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
                 if (isOpen && variant === 'dropdown') {
                     toggleOpen(false);
                 }
             }
         }
-        document.addEventListener("mousedown", handleClickOutside);
+
+        function handleKeyDown(event: KeyboardEvent) {
+            if (event.key === 'Escape') {
+                if (isOpen) toggleOpen(false);
+            }
+        }
+
+        document.addEventListener("mousedown", handleGlobalClick);
+        document.addEventListener("keydown", handleKeyDown);
         return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
+            document.removeEventListener("mousedown", handleGlobalClick);
+            document.removeEventListener("keydown", handleKeyDown);
         };
     }, [isOpen, variant]);
 
@@ -173,7 +182,7 @@ export function CountrySelector({ onOpenChange, defaultOpen = false, className, 
             {isOpen && (
                 <div className="absolute top-full left-0 right-0 mt-2 p-2 bg-[#0A0C10]/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                     {/* Search Input */}
-                    <div className="relative mb-2 px-2 pt-2">
+                    <div className="relative mb-2 px-2">
                         <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                         <input
                             type="text"

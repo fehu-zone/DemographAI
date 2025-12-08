@@ -4,7 +4,7 @@ import { useUIStore } from "@/stores/useUIStore";
 import { cn } from "@/lib/utils";
 
 export function BackgroundCanvas() {
-    const { isSearchFocused, viewMode } = useUIStore();
+    const { isSearchFocused, viewMode, isAnalysisStreaming } = useUIStore();
 
     return (
         <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
@@ -37,7 +37,8 @@ export function BackgroundCanvas() {
                     className={cn(
                         "absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-brand-blue/20 rounded-full blur-[100px] transition-all duration-1000 ease-[cubic-bezier(0.25,0.4,0.25,1)]",
                         viewMode === 'home' && isSearchFocused && "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] opacity-30 animate-fog-flow",
-                        viewMode === 'analysis' && "opacity-30 top-[-5%] left-[-5%]"
+                        viewMode === 'analysis' && "opacity-30 top-[-5%] left-[-5%]",
+                        isAnalysisStreaming && "animate-pulse-slow duration-3000" // Adding a slow pulse/movement
                     )}
                 />
             </div>
