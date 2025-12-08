@@ -1,0 +1,6 @@
+﻿{
+  "name": "Medium Tablet",
+  "min-width": "835px",
+  "max-width": "1024px",
+  "type": "range"
+}

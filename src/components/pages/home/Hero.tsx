@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { Github, Linkedin, Globe } from "lucide-react";
 import { SocialIcon } from "@/components/ui/SocialIcon";
-import { CountrySelector } from "@/components/ui/CountrySelector";
+import { CountrySelector } from "@/features/change-country/ui/CountrySelector";
 import { cn } from "@/lib/utils";
 import { useUIStore } from "@/stores/useUIStore";
 

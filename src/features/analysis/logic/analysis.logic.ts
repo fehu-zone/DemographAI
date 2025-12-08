@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useUIStore } from "@/stores/useUIStore";
 import { countries } from "@/lib/countries";
-import { AnalysisLogicResult, TokenObj } from "./AnalysisPage.types";
+import { AnalysisLogicResult, TokenObj } from "../types/analysis.types";
 import { GENERATE_CONTENT } from "@/data/analysisContent";
 
 export const useAnalysisLogic = (): AnalysisLogicResult => {

@@ -1,0 +1,6 @@
+﻿{
+  "name": "Phablet",
+  "min-width": "577px",
+  "max-width": "768px",
+  "type": "range"
+}

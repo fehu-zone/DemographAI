@@ -1,9 +1,10 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { AnalysisLogicResult } from "./AnalysisPage.types";
+import { AnalysisLogicResult } from "../types/analysis.types";
 import meta from "@/data/meta.json";
-import { CountrySelector } from "@/components/ui/CountrySelector";
+import { CountrySelector } from "@/features/change-country/ui/CountrySelector";
 import { X, Maximize2, Minimize2 } from "lucide-react";
+import { DemographicsView } from "@/features/demographics/ui/Demographics";
 
 interface AnalysisPageUIProps extends AnalysisLogicResult { }
 
@@ -176,43 +177,52 @@ export const AnalysisPageUI = ({
                     </div>
 
                     {/* SCROLLABLE CONTENT */}
-                    <div className={STYLES.scrollContent}>
-                        {status === 'init' ? (
-                            <div className="flex items-center gap-3 h-full justify-center">
-                                <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse" />
-                                <span className="text-gray-400 text-sm font-medium tracking-[0.2em] uppercase animate-pulse">
-                                    {meta.common.loading}
-                                </span>
-                            </div>
+                    {/* SCROLLABLE CONTENT */}
+                    {/* SCROLLABLE CONTENT */}
+                    <div className={cn(
+                        STYLES.scrollContent,
+                        activeTab === 'demographics' && "overflow-hidden flex items-center justify-center"
+                    )}>
+                        {activeTab === 'demographics' ? (
+                            <DemographicsView countryName={country?.name || 'Country'} />
                         ) : (
-                            // DYNAMIC TEXT CONTAINER FOR LAYOUT CONTROL
-                            <div className={cn(
-                                STYLES.textContainer,
-                                // Normal: max-w-5xl | Fullscreen: Wider (max-w-[1400px]) but constrained for readability
-                                isFullscreen ? "max-w-[1400px] px-4 md:px-0" : "max-w-5xl"
-                            )}>
-                                {paragraphs.map((_, pIndex) => (
-                                    <p
-                                        key={pIndex}
-                                        // DYNAMIC PARAGRAPH TEXT SIZE
-                                        className={cn(
-                                            STYLES.paragraph,
-                                            isFullscreen ? "text-xl md:text-2xl leading-relaxed" : "text-lg md:text-xl"
-                                        )}
-                                    >
-                                        {renderParagraphIndices(pIndex)}
-                                    </p>
-                                ))}
-
-                                {/* Model Label */}
-                                <div className={STYLES.modelLabel.container}>
-                                    <span className={STYLES.modelLabel.text}>
-                                        {meta.common.footer}
+                            status === 'init' ? (
+                                <div className="flex items-center gap-3 h-full justify-center">
+                                    <span className="w-2 h-2 rounded-full bg-brand-cyan animate-pulse" />
+                                    <span className="text-gray-400 text-sm font-medium tracking-[0.2em] uppercase animate-pulse">
+                                        {meta.common.loading}
                                     </span>
                                 </div>
+                            ) : (
+                                // DYNAMIC TEXT CONTAINER FOR LAYOUT CONTROL
+                                <div className={cn(
+                                    STYLES.textContainer,
+                                    // Normal: max-w-5xl | Fullscreen: Wider (max-w-[1400px]) but constrained for readability
+                                    isFullscreen ? "max-w-[1400px] px-4 md:px-0" : "max-w-5xl"
+                                )}>
+                                    {paragraphs.map((_, pIndex) => (
+                                        <p
+                                            key={pIndex}
+                                            // DYNAMIC PARAGRAPH TEXT SIZE
+                                            className={cn(
+                                                STYLES.paragraph,
+                                                isFullscreen ? "text-xl md:text-2xl leading-relaxed" : "text-lg md:text-xl"
+                                            )}
+                                        >
+                                            {renderParagraphIndices(pIndex)}
+                                        </p>
+                                    ))}
 
-                                <div className="h-4" />
-                            </div>
+                                    {/* Model Label */}
+                                    <div className={STYLES.modelLabel.container}>
+                                        <span className={STYLES.modelLabel.text}>
+                                            {meta.common.footer}
+                                        </span>
+                                    </div>
+
+                                    <div className="h-4" />
+                                </div>
+                            )
                         )}
                     </div>
                 </div>

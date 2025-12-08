@@ -1,0 +1,6 @@
+﻿{
+  "name": "Small Desktop",
+  "min-width": "1681px",
+  "max-width": "1920px",
+  "type": "range"
+}

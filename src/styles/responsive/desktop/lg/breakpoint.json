@@ -1,0 +1,6 @@
+﻿{
+  "name": "Large Desktop",
+  "min-width": "2049px",
+  "max-width": "2560px",
+  "type": "range"
+}

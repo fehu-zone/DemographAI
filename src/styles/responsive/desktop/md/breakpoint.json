@@ -1,0 +1,6 @@
+﻿{
+  "name": "Medium Desktop",
+  "min-width": "1921px",
+  "max-width": "2048px",
+  "type": "range"
+}

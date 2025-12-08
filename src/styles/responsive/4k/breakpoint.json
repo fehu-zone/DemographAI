@@ -1,0 +1,6 @@
+﻿{
+  "name": "4K Monitor",
+  "min-width": "3441px",
+  "max-width": "4096px",
+  "type": "range"
+}

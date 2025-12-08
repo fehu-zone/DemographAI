@@ -1,7 +1,7 @@
 "use client";
 
-import { useAnalysisLogic } from "./AnalysisPage.logic";
-import { AnalysisPageUI } from "./AnalysisPage.ui";
+import { useAnalysisLogic } from "@/features/analysis/logic/analysis.logic";
+import { AnalysisPageUI } from "@/features/analysis/ui/AnalysisPage";
 
 export default function AnalysisPage() {
     const logic = useAnalysisLogic();

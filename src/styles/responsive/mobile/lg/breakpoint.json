@@ -1,0 +1,6 @@
+﻿{
+  "name": "Large Mobile",
+  "min-width": "481px",
+  "max-width": "576px",
+  "type": "range"
+}

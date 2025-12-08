@@ -1,0 +1,6 @@
+﻿{
+  "name": "Medium Mobile",
+  "min-width": "401px",
+  "max-width": "480px",
+  "type": "range"
+}

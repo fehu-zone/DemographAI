@@ -1,0 +1,6 @@
+﻿{
+  "name": "Small Mobile",
+  "min-width": "361px",
+  "max-width": "400px",
+  "type": "range"
+}

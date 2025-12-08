@@ -1,0 +1,6 @@
+﻿{
+  "name": "Ultrawide Monitor",
+  "min-width": "2561px",
+  "max-width": "3440px",
+  "type": "range"
+}

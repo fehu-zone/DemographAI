@@ -1,0 +1,6 @@
+﻿{
+  "name": "Small Laptop",
+  "min-width": "1281px",
+  "max-width": "1366px",
+  "type": "range"
+}
