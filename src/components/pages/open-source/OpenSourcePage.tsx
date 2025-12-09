@@ -31,13 +31,8 @@ export function OpenSourcePage() {
 
             <div className="container px-4 md:px-6 relative z-10 flex flex-col items-center">
 
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="text-center mb-12 flex flex-col items-center"
-                >
+                {/* Header - Removed nested animation to prevent double-fade */}
+                <div className="text-center mb-12 flex flex-col items-center">
                     <span className="text-gray-400 text-xs md:text-sm tracking-[0.2em] uppercase font-medium mb-3">
                         Demograph's Public Codebase Overview
                     </span>
@@ -48,9 +43,9 @@ export function OpenSourcePage() {
                         Explore, review, and contribute to Demograph's open architecture.
                         Join us in building the future of population analytics.
                     </p>
-                </motion.div>
+                </div>
 
-                {/* Tech Grid */}
+                {/* Tech Grid - Kept staggered entry for nice effect */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7 gap-4 md:gap-6 w-full max-w-7xl">
                     {TECHNOLOGIES.map((tech, i) => (
                         <motion.div
@@ -69,13 +64,8 @@ export function OpenSourcePage() {
                     ))}
                 </div>
 
-                {/* CTA Button */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.8 }}
-                    className="mt-16"
-                >
+                {/* CTA Button - Removed nested animation */}
+                <div className="mt-16">
                     <Link
                         href="https://github.com/your-repo/demograph-ai" // Replace with actual repo
                         target="_blank"
@@ -84,7 +74,7 @@ export function OpenSourcePage() {
                         <span>Visit Open Source Code</span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
-                </motion.div>
+                </div>
 
             </div>
         </div>

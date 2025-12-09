@@ -195,3 +195,17 @@
 .animate-pulse-slow {
   animation: pulse-slow 3s infinite ease-in-out;
 }
+
+/* Force scrollbar to prevent layout shift */
+/* Force scrollbar stability */
+html {
+  overflow-y: scroll;
+  /* Fallback */
+  scrollbar-gutter: stable;
+  /* Modern fix */
+}
+
+body {
+  overflow-x: hidden;
+  /* Prevent horizontal scroll from gutter */
+}

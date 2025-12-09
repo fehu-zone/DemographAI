@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Github, Linkedin, Globe } from "lucide-react";
-import { SocialIcon } from "@/components/ui/SocialIcon";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { CountrySelector } from "@/features/change-country/ui/CountrySelector";
 import { cn } from "@/lib/utils";
 import { useUIStore } from "@/stores/useUIStore";
@@ -46,23 +45,13 @@ export function Hero() {
             </div>
 
             {/* Social Links */}
-            <div className={cn(
-                "absolute bottom-24 flex gap-8 transition-all duration-700 delay-100",
-                isSearchFocused ? "opacity-0 translate-y-10 pointer-events-none" : "opacity-100 translate-y-0"
-            )}>
-                <SocialIcon
-                    href="https://github.com/fehu-zone/DemographAI"
-                    icon={<Github className="w-5 h-5" />}
-                />
-                <SocialIcon
-                    href="https://www.linkedin.com/in/ahmetkaradas/"
-                    icon={<Linkedin className="w-5 h-5" />}
-                />
-                <SocialIcon
-                    href="https://ahmetkaradas.site/"
-                    icon={<Globe className="w-5 h-5" />}
-                />
-            </div>
+            {/* Social Links */}
+            <SocialLinks
+                className={cn(
+                    "absolute bottom-24 transition-all duration-700 delay-100",
+                    isSearchFocused ? "opacity-0 translate-y-10 pointer-events-none" : "opacity-100 translate-y-0"
+                )}
+            />
         </section>
     );
 }
