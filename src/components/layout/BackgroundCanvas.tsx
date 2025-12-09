@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 export function BackgroundCanvas() {
     const { isSearchFocused, viewMode, isAnalysisStreaming } = useUIStore();
     const pathname = usePathname();
-    const isResourcesPage = pathname === '/resources';
+    const isAboutPage = pathname === '/about';
 
     return (
         <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
@@ -28,7 +28,7 @@ export function BackgroundCanvas() {
                         "absolute bottom-[-10%] right-[-5%] w-[500px] h-[500px] bg-brand-cyan/20 rounded-full blur-[120px] transition-all duration-1000 ease-[cubic-bezier(0.25,0.4,0.25,1)]",
                         viewMode === 'home' && isSearchFocused && "bottom-1/2 right-1/2 translate-x-1/2 translate-y-1/2 w-[800px] h-[800px] opacity-40 animate-fog-flow",
                         viewMode === 'analysis' && "opacity-40 bottom-[-10%] right-[-5%]",
-                        isResourcesPage && "opacity-0"
+                        isAboutPage && "opacity-0"
                     )}
                 />
 

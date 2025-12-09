@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { BackgroundGlow } from "@/components/ui/background-glow";
 
 export const metadata: Metadata = {
     title: 'Contact - Demograph AI',
@@ -12,8 +13,7 @@ export default function ContactPage() {
         <PageTransition>
             <div className="relative min-h-screen w-full bg-[#020405] overflow-hidden selection:bg-brand-cyan/30 selection:text-white font-sans flex flex-col items-center justify-center">
 
-                {/* Background Glows (Wider spread as requested) */}
-                <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] md:w-[1200px] h-[500px] bg-brand-cyan/[0.04] rounded-full blur-[120px] pointer-events-none" />
+                <BackgroundGlow variant="center" />
 
                 {/* Minimal Grid */}
                 <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none"

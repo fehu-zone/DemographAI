@@ -1,18 +1,18 @@
 import { Metadata } from 'next';
 import { PageTransition } from "@/components/layout/PageTransition";
+import { BackgroundGlow } from "@/components/ui/background-glow";
 
 export const metadata: Metadata = {
-    title: 'About & Resources - Demograph AI',
+    title: 'About - Demograph AI',
     description: 'Our mission, data sources, methodology, and technical details.',
 };
 
-export default function ResourcesPage() {
+export default function AboutPage() {
     return (
         <PageTransition>
             <div className="relative min-h-screen w-full bg-[#020405] overflow-hidden selection:bg-brand-cyan/30 selection:text-white font-sans">
-                {/* Background Glows */}
-                <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-brand-cyan/[0.03] rounded-full blur-[120px] pointer-events-none" />
-                <div className="fixed top-0 left-0 w-1/2 h-full bg-gradient-to-r from-brand-cyan/[0.05] via-transparent to-transparent blur-[100px] pointer-events-none" />
+                <BackgroundGlow variant="subtle" />
+                <BackgroundGlow variant="left-side" />
 
                 {/* Minimal Grid - Ultra Low Opacity */}
                 <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none"
