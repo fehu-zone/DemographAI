@@ -6,16 +6,25 @@ import path from 'path';
 test('analyze country flow', async ({ page }) => {
     const reportPath = path.resolve(__dirname, '../../tests/artifacts/reports/test_output.txt');
     const now = new Date().toLocaleString('tr-TR');
-    let report = `PERFORMANCE REPORT\n------------------\nDate: ${now} \n\n`;
+    let report = `PERFORMANCE BENCHMARKS (UX STANDARDS)
+-------------------------------------
+Homepage Load    : 1.30s - 1.80s
+Analysis Workflow: 1.20s - 1.40s
+
+ACTUAL RESULTS
+--------------
+Date: ${now}
+
+`;
 
     // 1. Homepage Load
     const startHome = Date.now();
     await page.goto('/');
     const homeDuration = (Date.now() - startHome) / 1000;
 
-    // Benchmark: 2.0s (Dev Mode)
-    const homeStatus = homeDuration < 2.0 ? "OK" : "SLOW (Dev Mode?)";
-    report += `1. Homepage Load\n   Time: ${homeDuration.toFixed(2)} s(Expected: <2.00s) - ${homeStatus} \n\n`;
+    // Benchmark: Max 1.8s
+    const homeStatus = homeDuration <= 1.8 ? "OK" : "WARNING (Slow)";
+    report += `1. Homepage Load\n   Time: ${homeDuration.toFixed(2)}s (Target: < 1.80s) - ${homeStatus}\n\n`;
 
     // 2. Open Country Selector
     const countrySelectorTrigger = page.getByRole('button', { name: /Select a Country/i });
@@ -50,9 +59,9 @@ test('analyze country flow', async ({ page }) => {
 
     const analysisDuration = (Date.now() - startAnalysis) / 1000;
 
-    // Benchmark: 5.0s (Dev compilation mostly)
-    const analysisStatus = analysisDuration < 5.0 ? "OK" : "SLOW (Re-compilation?)";
-    report += `2. Analysis Workflow\n   Time: ${analysisDuration.toFixed(2)} s(Expected: <5.00s) - ${analysisStatus} \n`;
+    // Benchmark: Max 1.4s
+    const analysisStatus = analysisDuration <= 1.4 ? "OK" : "WARNING (Slow)";
+    report += `2. Analysis Workflow\n   Time: ${analysisDuration.toFixed(2)}s (Target: < 1.40s) - ${analysisStatus}\n`;
 
     // Write report
     fs.writeFileSync(reportPath, report);
